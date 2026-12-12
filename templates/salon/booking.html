@@ -1,0 +1,127 @@
+{% extends 'salon/base.html' %}
+{% block title %}
+    Book an Appointment — Nikora Unisex Salon
+{% endblock %}
+{% block content %}
+    <section class="page-hero booking-hero">
+        <p class="eyebrow">
+            YOUR CHAIR IS WAITING
+        </p>
+        <h1>
+            Pick your service.
+            <br>
+            <em>
+                We’ll handle the rest.
+            </em>
+        </h1>
+        <p>
+            Choose your artist, date and time. We’ll show your price before you confirm.
+        </p>
+    </section>
+    <section class="booking booking-page">
+        <div class="booking-image">
+        </div>
+        <div class="booking-panel">
+            <p class="eyebrow">
+                ONLINE APPOINTMENT BOOKING
+            </p>
+            <h2>
+                Make it
+                <br>
+                <em>
+                    your visit.
+                </em>
+            </h2>
+            <p class="booking-copy">
+                Sign in to save your booking history and manage your visits.
+            </p>
+            <form method="post" novalidate id="appointment-form" data-staff-options-url="{% url 'staff_options' %}">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+                {% for field in form %}
+                    {% if field.name == 'payment_method' %}
+                        <fieldset class="payment-options">
+                            <legend>
+                                {{ field.label }}
+                            </legend>
+                            {{ field }}
+                            <div class="online-method-preview" id="online-method-preview" hidden>
+                                <strong>Choose your online payment method</strong>
+                                <div class="online-method-preview__items">
+                                    <label><input type="radio" name="online_payment_type" value="card"> Credit / debit card</label>
+                                    <label><input type="radio" name="online_payment_type" value="upi"> UPI QR scanner</label>
+                                </div>
+                                {% if razorpay_ready %}
+                                    <small>After you continue, your choice opens in secure checkout. You can switch methods there.</small>
+                                {% else %}
+                                    <small>Online payments need Razorpay test or live keys configured by the site owner.</small>
+                                {% endif %}
+                            </div>
+                            {% for error in field.errors %}
+                                <span class="field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+                            {% if not razorpay_ready %}
+                                <small class="payment-help">
+                                    Online checkout needs Razorpay test or live keys in your environment. Cash at salon is available now.
+                                </small>
+                            {% endif %}
+                        </fieldset>
+                    {% else %}
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {{ field }}
+                            {% for error in field.errors %}
+                                <span class="field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+                        </label>
+                    {% endif %}
+                {% endfor %}
+                <div class="price-summary">
+                    <div>
+                        <span>
+                            Service price
+                        </span>
+                        <strong id="service-price">
+                            Select a service
+                        </strong>
+                    </div>
+                    <div id="discount-row" hidden>
+                        <span>
+                            Coupon savings
+                        </span>
+                        <strong id="coupon-discount">
+                            ₹0
+                        </strong>
+                    </div>
+                    <div class="estimated-total">
+                        <span>
+                            Estimated total
+                        </span>
+                        <strong id="estimated-total">
+                            —
+                        </strong>
+                    </div>
+                    <small id="coupon-message" aria-live="polite">
+                    </small>
+                </div>
+                <button class="button gold" type="submit">
+                    Continue to booking
+                    <span>
+                        ↗
+                    </span>
+                </button>
+                <p class="form-note">
+                    Cash or secure Razorpay checkout · Coupon WELCOME10 gives 10% off
+                </p>
+            </form>
+        </div>
+    </section>
+{% endblock %}

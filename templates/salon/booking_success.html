@@ -1,0 +1,64 @@
+{% extends 'salon/base.html' %}
+{% block title %}
+    Appointment Request Saved — Nikora Unisex Salon
+{% endblock %}
+{% block content %}
+    <section class="success-page">
+        <div class="success-mark">
+            ✳
+        </div>
+        <p class="eyebrow">
+            BOOKING SAVED
+        </p>
+        <h1>
+            Your visit is
+            <br>
+            <em>
+                in good hands.
+            </em>
+        </h1>
+        <p>
+            We’ve saved your appointment request for
+            <strong>
+                {{ appointment.service.name }}
+            </strong>
+            on
+            <strong>
+                {{ appointment.date|date:'D, d M Y' }}
+            </strong>
+            at
+            <strong>
+                {{ appointment.get_time_display }}
+            </strong>
+            .
+        </p>
+        <p>
+            Artist:
+            <strong>
+                {{ appointment.staff.name }}
+            </strong>
+            · Total:
+            <strong>
+                ₹
+                {{ appointment.total }}
+            </strong>
+        </p>
+        {% if appointment.payment_method == 'cash' %}
+            <p>
+                Your booking is pending salon confirmation. Pay ₹
+                {{ appointment.total }}
+                at the salon.
+            </p>
+        {% else %}
+            <p>
+                Your online payment is complete. We’ve sent this booking to the salon team.
+            </p>
+        {% endif %}
+        <a class="button gold" href="{% url 'booking_history' %}">
+            View booking history
+            <span>
+                ↗
+            </span>
+        </a>
+    </section>
+{% endblock %}

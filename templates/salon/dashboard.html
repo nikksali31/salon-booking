@@ -1,0 +1,166 @@
+{% extends 'salon/base.html' %}
+{% block title %}
+    Admin Dashboard — Nikora Unisex Salon
+{% endblock %}
+{% block content %}
+    <section class="dashboard-page" id="top">
+        <div class="dashboard-title">
+            <div>
+                <p class="eyebrow">
+                    SALON OPERATIONS
+                </p>
+                <h1>
+                    Admin dashboard
+                </h1>
+            </div>
+            <a class="button gold" href="{% url 'admin:index' %}">
+                Open Django admin ↗
+            </a>
+        </div>
+        <div class="dashboard-stats">
+            <article class="dashboard-stat">
+                <span>
+                    Today’s appointments
+                </span>
+                <strong>
+                    {{ stats.today_count }}
+                </strong>
+            </article>
+            <article class="dashboard-stat">
+                <span>
+                    Pending requests
+                </span>
+                <strong>
+                    {{ stats.pending_count }}
+                </strong>
+            </article>
+            <article class="dashboard-stat">
+                <span>
+                    Active staff
+                </span>
+                <strong>
+                    {{ stats.staff_count }}
+                </strong>
+            </article>
+            <article class="dashboard-stat">
+                <span>
+                    Active services
+                </span>
+                <strong>
+                    {{ stats.service_count }}
+                </strong>
+            </article>
+            <article class="dashboard-stat">
+                <span>
+                    Paid revenue
+                </span>
+                <strong>
+                    ₹
+                    {{ stats.revenue }}
+                </strong>
+            </article>
+        </div>
+        <nav class="dashboard-links" aria-label="Salon administration">
+            <a href="{% url 'admin:salon_appointment_changelist' %}">
+                Manage bookings
+            </a>
+            <a href="{% url 'admin:salon_staff_changelist' %}">
+                Manage staff
+            </a>
+            <a href="{% url 'admin:salon_servicecategory_changelist' %}">
+                Manage services &amp; pricing
+            </a>
+            <a href="{% url 'admin:salon_coupon_changelist' %}">
+                Offers &amp; coupons
+            </a>
+            <a href="{% url 'admin:salon_review_changelist' %}">
+                Reviews awaiting approval (
+                {{ stats.review_count }}
+                )
+            </a>
+            <a href="{% url 'admin:salon_contactmessage_changelist' %}">
+                Contact messages
+            </a>
+            <a href="{% url 'admin:auth_user_changelist' %}">
+                Customer accounts
+            </a>
+        </nav>
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">
+                    MOST RECENT
+                </p>
+                <h2>
+                    Booking requests
+                </h2>
+            </div>
+        </div>
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>
+                            Customer
+                        </th>
+                        <th>
+                            Service
+                        </th>
+                        <th>
+                            Artist
+                        </th>
+                        <th>
+                            Date &amp; time
+                        </th>
+                        <th>
+                            Total
+                        </th>
+                        <th>
+                            Payment
+                        </th>
+                        <th>
+                            Status
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                        <tr>
+                            <td>
+                                {{ appointment.name }}
+                                <br>
+                                {{ appointment.phone }}
+                            </td>
+                            <td>
+                                {{ appointment.service.name }}
+                            </td>
+                            <td>
+                                {{ appointment.staff.name|default:'—' }}
+                            </td>
+                            <td>
+                                {{ appointment.date|date:'d M Y' }}
+                                ·
+                                {{ appointment.get_time_display }}
+                            </td>
+                            <td>
+                                ₹
+                                {{ appointment.total }}
+                            </td>
+                            <td>
+                                {{ appointment.get_payment_status_display }}
+                            </td>
+                            <td>
+                                {{ appointment.get_status_display }}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7">
+                                No appointments have been placed yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

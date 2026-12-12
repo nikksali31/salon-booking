@@ -1,0 +1,54 @@
+{% extends 'salon/base.html' %}
+{% block title %}
+    Log In — Nikora Unisex Salon
+{% endblock %}
+{% block content %}
+    <section class="page-hero account-hero">
+        <p class="eyebrow">
+            WELCOME BACK
+        </p>
+        <h1>
+            Your next good
+            <br>
+            <em>
+                hair day awaits.
+            </em>
+        </h1>
+    </section>
+    <section class="form-page section">
+        <form method="post" class="standalone-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {{ field }}
+                    {% if field.field.widget.input_type == 'password' %}
+                        <button class="password-toggle" type="button" data-toggle-password="{{ field.id_for_label }}" aria-pressed="false">Show password</button>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <span class="field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+                </label>
+            {% endfor %}
+            <button class="button gold" type="submit">
+                Log in
+                <span>
+                    ↗
+                </span>
+            </button>
+            <p class="form-note">
+                New to Nikora?
+                <a href="{% url 'register' %}">
+                    Create an account
+                </a>
+            </p>
+        </form>
+    </section>
+{% endblock %}

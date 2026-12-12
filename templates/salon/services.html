@@ -1,0 +1,93 @@
+{% extends 'salon/base.html' %}
+{% block title %}
+    Services &amp; Pricing — Nikora Unisex Salon
+{% endblock %}
+{% block content %}
+    <section class="page-hero services-hero">
+        <p class="eyebrow">
+            A MENU FOR YOUR MOOD
+        </p>
+        <h1>
+            Beauty, grooming
+            <br>
+            <em>
+                &amp; everything between.
+            </em>
+        </h1>
+        <p>
+            Choose a service, pick your artist, and see the price before you book.
+        </p>
+    </section>
+    <div class="category-jump" aria-label="Service categories">
+        {% for category in categories %}
+            <a href="#{{ category.slug }}">
+                {{ category.name }}
+            </a>
+        {% endfor %}
+    </div>
+    {% for category in categories %}
+        <section class="catalogue-section" id="{{ category.slug }}">
+            <div class="catalogue-photo">
+                {% if category.image_url %}
+                    <img src="{{ category.image_url }}" alt="" loading="lazy">
+                {% endif %}
+                <span>
+                    {{ forloop.counter|stringformat:'02d' }}
+                </span>
+            </div>
+            <div class="catalogue-content">
+                <p class="eyebrow">
+                    NIKORA SERVICE MENU
+                </p>
+                <h2>
+                    {{ category.name }}
+                </h2>
+                <p class="catalogue-description">
+                    {{ category.description }}
+                </p>
+                <div class="catalogue-list">
+                    {% for service in category.services.all %}
+                        {% if service.is_active %}
+                            <article class="catalogue-item">
+                                <div>
+                                    <h3>
+                                        {{ service.name }}
+                                    </h3>
+                                    <p>
+                                        {{ service.duration_minutes }}
+                                        min
+                                        {% if service.description %}
+                                            ·
+                                            {{ service.description }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                <strong>
+                                    ₹
+                                    {{ service.price }}
+                                </strong>
+                                <a href="{% url 'booking' %}?service={{ service.slug }}" aria-label="Book {{ service.name }}">
+                                    ↗
+                                </a>
+                            </article>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endfor %}
+    <section class="service-cta">
+        <p class="eyebrow">
+            SAVE ON YOUR VISIT
+        </p>
+        <h2>
+            First visit? Use WELCOME10.
+        </h2>
+        <a class="button gold" href="{% url 'booking' %}">
+            Choose a service
+            <span>
+                ↗
+            </span>
+        </a>
+    </section>
+{% endblock %}

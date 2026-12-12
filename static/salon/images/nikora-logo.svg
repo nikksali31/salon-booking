@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" role="img" aria-labelledby="title description">
+  <title id="title">Nikora Unisex Salon</title>
+  <desc id="description">Nikora salon logo in gold and ivory on a charcoal background.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e6a9" />
+      <stop offset="0.48" stop-color="#d6aa58" />
+      <stop offset="1" stop-color="#a87830" />
+    </linearGradient>
+  </defs>
+  <path d="M0 35 C80 20 100 4 130 0 M760 145 C680 160 660 176 630 180" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".8" />
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M39 129 C30 113 34 97 46 88 C36 72 43 55 56 46 C70 31 92 36 105 52 C116 67 113 80 104 89 C117 100 120 113 114 129" stroke-width="4" />
+    <path d="M47 88 C57 86 62 79 59 70 C68 70 74 64 75 56 C84 66 93 68 106 64 M103 88 C94 92 91 102 96 113" stroke-width="3" />
+    <path d="M137 129 C146 112 143 98 131 89 C142 72 135 54 122 46 C109 31 88 36 77 51" stroke-width="4" />
+    <path d="M130 89 C120 87 116 79 119 70 C111 70 104 64 103 56 C95 65 86 68 76 63 M74 90 C83 93 87 103 82 114" stroke-width="3" />
+    <path d="M43 45 C59 19 91 17 112 36 M128 44 C112 18 81 17 61 36" stroke-width="3" />
+  </g>
+  <text x="86" y="120" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="100" font-weight="bold">N</text>
+  <text x="182" y="91" fill="#F5F0E8" font-family="Georgia,'Times New Roman',serif" font-size="62" letter-spacing="18">NIKORA</text>
+  <path d="M188 112 H309 M616 112 H731" stroke="url(#gold)" stroke-width="2" />
+  <text x="405" y="120" text-anchor="middle" fill="url(#gold)" font-family="Arial,sans-serif" font-size="16" letter-spacing="10">UNISEX SALON</text>
+  <text x="405" y="155" text-anchor="middle" fill="#F5F0E8" font-family="Arial,sans-serif" font-size="15" letter-spacing="6">LOOK GOOD. FEEL GREAT.</text>
+</svg>

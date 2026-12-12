@@ -1,0 +1,46 @@
+{% extends 'salon/base.html' %}
+{% block title %}
+    Leave a Review — Nikora Unisex Salon
+{% endblock %}
+{% block content %}
+    <section class="page-hero account-hero">
+        <p class="eyebrow">
+            A NOTE FOR OUR TEAM
+        </p>
+        <h1>
+            How was your
+            <br>
+            <em>
+                Nikora visit?
+            </em>
+        </h1>
+        <p>
+            Your review helps our artists keep doing their best work.
+        </p>
+    </section>
+    <section class="form-page section">
+        <form method="post" class="standalone-form">
+            {% csrf_token %}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <span class="field-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+                </label>
+            {% endfor %}
+            <button class="button gold" type="submit">
+                Submit review
+                <span>
+                    ↗
+                </span>
+            </button>
+            <p class="form-note">
+                Reviews are shown after salon approval.
+            </p>
+        </form>
+    </section>
+{% endblock %}

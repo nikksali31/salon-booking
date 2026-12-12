@@ -1,0 +1,201 @@
+{% extends 'salon/base.html' %}
+{% block title %}
+    Nikora Unisex Salon — Look Good. Feel Great.
+{% endblock %}
+{% block content %}
+    <section class="hero" id="top">
+        <div class="hero-image">
+        </div>
+        <div class="hero-copy">
+            <p class="eyebrow">THE ART OF BEAUTY &amp; GROOMING</p>
+            <h1>
+                Your Beauty.
+                <br>
+                <em>
+                    Our Passion.
+                </em>
+            </h1>
+            <p>
+                Discover the perfect balance of style, elegance and confidence with our premium unisex salon.
+            </p>
+            <a class="button light" href="{% url 'booking' %}">
+                Book Appointment
+                <span>
+                    ↗
+                </span>
+            </a>
+            <div class="hero-note">
+                ✳ &nbsp; Thoughtful care. Timeless style.
+                <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Always a warm welcome.
+            </div>
+        </div>
+        <a class="scroll" href="#categories">
+            DISCOVER NIKORA &nbsp; ↓
+        </a>
+        <span class="hero-count">
+            NIKORA &nbsp; ━━━ &nbsp; SURAT
+        </span>
+    </section>
+    <section class="section intro" id="categories">
+        <p class="eyebrow">
+            THE NIKORA EXPERIENCE
+        </p>
+        <div class="intro-grid">
+            <h2>
+                Look good.
+                <br>
+                <em>
+                    Feel great.
+                </em>
+            </h2>
+            <div>
+                <p>
+                    From a fresh haircut to wedding-day makeup, our artists make your time in the chair feel easy.
+                </p>
+                <a class="text-link" href="{% url 'about' %}">
+                    MEET OUR TEAM ↗
+                </a>
+            </div>
+        </div>
+        <div class="category-grid" id="gallery">
+            {% for category in categories %}
+                <a class="category-card" href="{% url 'services' %}#{{ category.slug }}">
+                    {% if category.image_url %}
+                        <img src="{{ category.image_url }}" alt="" loading="lazy">
+                    {% endif %}
+                    <span class="category-count">
+                        {{ category.service_count }}
+                        services
+                    </span>
+                    <h3>
+                        {{ category.name }}
+                    </h3>
+                    <span class="category-arrow">
+                        ↗
+                    </span>
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="services home-services">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">
+                    POPULAR PICKS
+                </p>
+                <h2>
+                    Start with a favourite.
+                </h2>
+            </div>
+            <a class="text-link" href="{% url 'services' %}">
+                VIEW FULL PRICE LIST ↗
+            </a>
+        </div>
+        <div class="price-grid">
+            {% for service in featured_services %}
+                <article class="price-card">
+                    <div>
+                        <span>
+                            {{ service.category.name }}
+                        </span>
+                        <h3>
+                            {{ service.name }}
+                        </h3>
+                        <p>
+                            {{ service.duration_minutes }}
+                            minutes
+                        </p>
+                    </div>
+                    <strong>
+                        ₹
+                        {{ service.price }}
+                    </strong>
+                    <a href="{% url 'booking' %}?service={{ service.slug }}">
+                        BOOK ↗
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="offer-strip" id="offers">
+        <span class="eyebrow">
+            A LITTLE WELCOME GIFT
+        </span>
+        <p>
+            Enjoy
+            <strong>
+                10% off
+            </strong>
+            your first visit with code
+            <code>
+                WELCOME10
+            </code>
+        </p>
+        <a class="text-link" href="{% url 'booking' %}">
+            CLAIM YOUR OFFER ↗
+        </a>
+    </section>
+    {% if reviews %}
+        <section class="section reviews-section">
+            <p class="eyebrow">
+                KIND WORDS, REAL VISITS
+            </p>
+            <div class="section-head">
+                <h2>
+                    Our guests say it best.
+                </h2>
+                {% if rating.count %}
+                    <p>
+                        ★
+                        {{ rating.average|floatformat:1 }}
+                        average from
+                        {{ rating.count }}
+                        reviews
+                    </p>
+                {% endif %}
+            </div>
+            <div class="review-grid">
+                {% for review in reviews %}
+                    <article class="review-card">
+                        <span class="stars">
+                            {% for star in "12345" %}
+                                {% if forloop.counter <= review.rating %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+                        <p>
+                            “
+                            {{ review.comment }}
+                            ”
+                        </p>
+                        <small>
+                            {{ review.user.get_full_name|default:review.user.username }}
+                        </small>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+    <section class="home-cta">
+        <p class="eyebrow">
+            YOUR CHAIR IS WAITING
+        </p>
+        <h2>
+            Make a little time
+            <br>
+            <em>
+                for yourself.
+            </em>
+        </h2>
+        <a class="button gold" href="{% url 'booking' %}">
+            Book your visit
+            <span>
+                ↗
+            </span>
+        </a>
+    </section>
+{% endblock %}

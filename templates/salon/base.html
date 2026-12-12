@@ -1,0 +1,117 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#171614">
+        <meta name="description" content="Nikora Unisex Salon in Surat: hair, beauty, grooming and appointment booking.">
+        <title>
+            {% block title %}
+                Nikora Unisex Salon — Surat
+            {% endblock %}
+        </title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'salon/style.css' %}?v=10">
+    </head>
+    <body>
+        <div class="announcement">
+            <span>
+                EXPERIENCE LUXURY GROOMING
+            </span>
+            <span>
+                Book your appointment today · Surat
+            </span>
+            <a href="{% url 'booking' %}">
+                RESERVE A CHAIR ↗
+            </a>
+        </div>
+        <header class="header">
+            <a class="brand" href="{% url 'home' %}">
+                <img src="{% static 'salon/images/nikora-logo.svg' %}?v=4" alt="Nikora Unisex Salon — Look Good. Feel Great." width="760" height="180" fetchpriority="high">
+            </a>
+            <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+                ☰
+            </button>
+            <nav id="nav">
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+                <a href="{% url 'about' %}">
+                    About
+                </a>
+                <a href="{% url 'services' %}">
+                    Services
+                </a>
+                <a href="{% url 'services' %}#special-packages">
+                    Combo Offers
+                </a>
+                <a href="{% url 'about' %}#team">
+                    Our Team
+                </a>
+                <a href="{% url 'home' %}#gallery">
+                    Gallery
+                </a>
+                <a href="{% url 'contact' %}">
+                    Contact
+                </a>
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'booking_history' %}">
+                        My bookings
+                    </a>
+                    <form class="logout-form" method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">
+                            Log out
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        Log in
+                    </a>
+                    <a href="{% url 'register' %}">
+                        Create account
+                    </a>
+                {% endif %}
+                {% if request.user.is_staff %}
+                    <a href="{% url 'dashboard' %}">
+                        Dashboard
+                    </a>
+                {% endif %}
+                <a class="nav-book" href="{% url 'booking' %}">
+                    Book a visit ↗
+                </a>
+            </nav>
+        </header>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p>
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+        <footer>
+            <a class="brand" href="{% url 'home' %}">
+                <img src="{% static 'salon/images/nikora-logo.svg' %}?v=4" alt="Nikora Unisex Salon — Look Good. Feel Great." width="760" height="180" loading="lazy">
+            </a>
+            <p>
+                Made with care, in Surat. &nbsp; ©
+                {% now "Y" %}
+                Nikora Unisex Salon
+            </p>
+            <a class="back" href="#top">
+                BACK TO TOP ↑
+            </a>
+        </footer>
+        <script src="{% static 'salon/site.js' %}?v=5" defer>
+        </script>
+    </body>
+</html>
