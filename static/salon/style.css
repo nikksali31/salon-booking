@@ -2066,3 +2066,136 @@ footer .brand img { background:#24211E; padding:3px; }
     .history-card { grid-template-columns:46px minmax(0,1fr); gap:10px; }
     .dashboard-page { padding-inline:5%; }
 }
+
+/* Soft blush appointment theme, tuned for desktop and mobile screens. */
+:root {
+    --ink:#393033;
+    --dark:#4a383b;
+    --cream:#fff9f7;
+    --paper:#f8e8e7;
+    --gold:#ff6268;
+    --muted:#887b7d;
+}
+body { background:#fff9f7; color:#393033; }
+.announcement { background:#f7dedd; color:#754c50; }
+.header { background:#fff9f7; border-bottom:1px solid #5d454512; }
+.header nav { color:#514346; }
+.header nav a:hover,.header nav a.current,.text-link:hover { color:#ed555d; }
+.header nav .nav-book { color:white; background:#ff6268; border-color:#ff6268; border-radius:999px; }
+.header nav .nav-book:hover { color:white; background:#eb5058; }
+.menu { color:#4a383b; border-radius:12px; border-color:#e7c9c8; }
+.hero {
+    min-height:600px;
+    color:#393033;
+    background:linear-gradient(105deg,#fff9f7 0%,#f9e7e5 62%,#f3d8d8 100%);
+}
+.hero-image {
+    inset:0 0 0 45%;
+    background-image:linear-gradient(90deg,#fff9f7 0%,#fff9f780 30%,#fff9f708 100%),url('https://themirrorroom.in/assets/hero-B6FTZB4o.jpg');
+    background-position:center;
+    opacity:.72;
+}
+.hero-copy { max-width:720px; padding-top:clamp(100px,13vw,170px); }
+.hero .eyebrow,.page-hero .eyebrow { color:#df5960; }
+.hero h1 em,.page-hero h1 em,.booking h2 em,.intro h2 em,.home-cta h2 em { color:#f05e65; }
+.hero-copy>p:not(.eyebrow) { color:#68595c; }
+.hero-note,.scroll,.hero-count { color:#7c686b; }
+.button { border-radius:999px; }
+.button.light { color:#fff; background:#ff6268; box-shadow:0 8px 18px #e9505b35; }
+.button.light:hover,.button.gold:hover { background:#eb5058; }
+.button.gold { color:#fff; background:#ff6268; box-shadow:0 8px 18px #e9505b25; }
+.section.intro,.reviews-section { color:#393033; background:#fff9f7; }
+.intro-grid>div>p,.section-head>p { color:#817477; }
+.intro .text-link { color:#604e51; border-color:#ed9b9d; }
+.category-card { border:1px solid #f0d8d6; border-radius:18px; background:#f8e8e7; box-shadow:0 8px 22px #694b4b0d; }
+.category-card img { filter:saturate(.72) brightness(.82); }
+.category-card:after { background:linear-gradient(0deg,#332629a8,transparent 78%); }
+.category-card:hover { border-color:#f39a9d; box-shadow:0 14px 28px #694b4b18; }
+.category-count { background:#fff9f7e8; color:#785d60; border-radius:999px; }
+.services { color:#393033; background:#f8e8e7; }
+.price-card,.review-card { color:#393033; background:#fffaf8; border:1px solid #f0d9d7; border-radius:18px; box-shadow:0 8px 22px #694b4b0b; }
+.price-card:hover { background:#fff; border-color:#f29a9d; }
+.price-card span,.price-card strong,.stars { color:#ed5d64; }
+.price-card>a { color:#705b5e; border-color:#f0d9d7; }
+.offer-strip { color:#49383a; background:#f5d9d8; }
+.offer-strip .eyebrow { color:#a24f53; }
+.offer-strip .text-link { color:#49383a; border-color:#d78589; }
+.reviews-section .section-head h2 { color:#393033; }
+.review-card p { color:#66585b; }
+.review-card small { color:#8a777a; }
+.home-cta { color:#fff9f7; background:linear-gradient(135deg,#533f42,#765558); }
+.home-cta h2 em { color:#ffb7b8; }
+.page-hero { color:#393033; background:linear-gradient(130deg,#f9e8e6,#f3d8d8); }
+.page-hero>p:last-child { color:#746467; }
+.booking { background:#fff9f7; border-radius:26px; overflow:hidden; box-shadow:0 18px 50px #62494b16; }
+.booking-image { background:linear-gradient(145deg,#f5dedd,#fbeeed); }
+.booking-image:before { color:#ee777c; }
+.booking-image:after { color:#a87578; }
+.booking-panel { color:#393033; background:#fffaf8; }
+.booking-copy { color:#817477; }
+.booking label,.contact-form-wrap label { color:#635255; }
+.booking input,.booking select,.booking textarea,.contact-form-wrap input,.contact-form-wrap textarea {
+    color:#393033; background:#fff; border:1px solid #ead9d8; border-radius:12px;
+}
+.booking select { background-color:#fff; }
+.booking input:focus,.booking select:focus,.booking textarea:focus,.contact-form-wrap input:focus,.contact-form-wrap textarea:focus { outline:2px solid #ff9da0; border-color:#ff858a; }
+.booking .button,.contact-form-wrap .button { color:#fff; background:#ff6268; border-radius:999px; }
+.payment-options { border-color:#efd6d5; }
+.payment-options label,.online-method-preview__items label { border-radius:12px; }
+.online-method-preview { color:#56474a; border:1px solid #efd6d5; border-radius:14px; }
+.online-method-preview strong { color:#df5960; }
+.online-method-preview small { color:#817477; }
+.online-method-preview__items label { border-color:#efd6d5; }
+.online-method-preview__items input { accent-color:#ff6268; }
+.price-summary,.checkout-total { background:#fff4f2; border:1px solid #f2dedd; border-radius:14px; }
+.price-summary strong,.checkout-total strong { color:#4c3c3f; }
+.price-summary .estimated-total strong { color:#ed555d; }
+.form-page { background:#fff9f7; }
+.standalone-form,.contact-form-wrap { color:#393033; background:#fffaf8; border:1px solid #f0d9d7; border-radius:22px; box-shadow:0 18px 45px #62494b12; }
+.standalone-form input,.standalone-form select,.standalone-form textarea { color:#393033; background:white; border:1px solid #ead9d8; border-radius:12px; }
+.standalone-form select { background-color:white; }
+.standalone-form .button { color:#fff; background:#ff6268; border-radius:999px; }
+.standalone-form .form-note a,.password-toggle { color:#e5545c; }
+.messages p { border-radius:14px; }
+.booking-help { background:#f8e8e7; }
+.team,.dashboard-page { background:#fff9f7; }
+footer { color:#fdf5f3; background:#4a383b; border-color:#f7dedd22; }
+footer .brand img { background:#fff9f7; border-radius:8px; }
+@media (max-width:1100px) {
+    .header nav { background:#fff9f7; border-color:#f0d9d7; box-shadow:0 18px 28px #62494b18; }
+    .header nav a,.header nav .logout-form { border-color:#5d454512; }
+}
+@media (max-width:760px) {
+    .announcement { height:auto; min-height:34px; color:#754c50; background:#f7dedd; }
+    .announcement>span:nth-child(2) { display:none; }
+    .hero { min-height:620px; height:calc(100svh - 106px); background:linear-gradient(160deg,#fff9f7 8%,#f6dfde 100%); }
+    .hero-image { inset:0; opacity:.3; background-image:linear-gradient(180deg,#fff9f733,#fff9f7b8),url('https://themirrorroom.in/assets/hero-B6FTZB4o.jpg'); background-position:center; }
+    .hero-copy { padding:clamp(100px,23vh,165px) 7% 0; }
+    .hero h1 { font-size:clamp(50px,12vw,76px); }
+    .hero-note { margin-top:32px; }
+    .scroll,.hero-count { bottom:20px; }
+    .section { padding:70px 7%; }
+    .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .category-card { min-height:160px; border-radius:15px; }
+    .services { padding:66px 7%; }
+    .price-grid { gap:12px; }
+    .price-card { border-radius:15px; }
+    .page-hero { padding:72px 7%; }
+    .booking { margin:0 5% 40px; grid-template-columns:1fr; border-radius:20px; }
+    .booking-image { display:none; }
+    .booking-panel { padding:32px clamp(20px,6vw,34px); }
+    .booking h2 { font-size:clamp(38px,10vw,52px); }
+    .booking input,.booking select,.booking textarea,.standalone-form input,.standalone-form select,.standalone-form textarea { min-height:48px; font-size:16px; }
+    .booking .button,.standalone-form .button { width:100%; justify-content:center; }
+    .standalone-form,.contact-form-wrap { width:min(100%,560px); margin:auto; }
+    .home-cta { padding:72px 7%; }
+    footer { flex-wrap:wrap; justify-content:center; text-align:center; }
+}
+@media (max-width:420px) {
+    .category-grid,.price-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .category-card { min-height:140px; }
+    .category-card h3 { font-size:17px; }
+    .price-card { padding:15px; }
+    .price-card h3 { font-size:16px; }
+    .booking { margin-inline:4%; }
+}
